@@ -1,0 +1,343 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CREATOR
+  ADMIN
+}
+
+enum PortfolioTemplateType {
+  EDITORIAL_MINIMAL
+  CINEMATIC_DARK
+  MODERN_GRID
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum StorageProvider {
+  B2_CLOUD
+  GOOGLE_DRIVE
+}
+
+enum AssetVisibility {
+  PRIVATE
+  PUBLIC
+}
+
+enum AssetStatus {
+  ACTIVE
+  DELETED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  TRIALING
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String?
+  role          UserRole  @default(CREATOR)
+  emailVerified DateTime?
+  googleId      String?   @unique
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  profile            CreatorProfile?
+  projects           Project[]
+  mediaAssets        MediaAsset[]
+  storageConnections StorageConnection[]
+  storageUsage       StorageUsage?
+  subscriptions      Subscription[]
+  payments           Payment[]
+  pricingCalcs       PricingCalculation[]
+  quotations         Quotation[]
+  activityLogs       ActivityLog[]
+  adminUser          AdminUser?
+}
+
+model CreatorProfile {
+  id              String                @id @default(cuid())
+  userId          String                @unique
+  user            User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  username        String                @unique
+  fullName        String
+  displayName     String
+  professions     String[]
+  bio             String?
+  city            String?
+  state           String?
+  country         String?               @default("India")
+  yearsExperience Int?                  @default(0)
+  avatarUrl       String?
+  bannerUrl       String?
+  instagramUrl    String?
+  youtubeUrl      String?
+  linkedinUrl     String?
+  behanceUrl      String?
+  websiteUrl      String?
+  contactEmail    String?
+  contactPhone    String?
+  showEmail       Boolean               @default(false)
+  showPhone       Boolean               @default(false)
+  isPublic        Boolean               @default(true)
+  templateId      PortfolioTemplateType @default(EDITORIAL_MINIMAL)
+  onboardingStep  Int                   @default(1)
+  onboardedAt     DateTime?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  skills    Skill[]
+  services  CreatorService[]
+  analytics ProfileAnalytics[]
+}
+
+model Skill {
+  id        String         @id @default(cuid())
+  profileId String
+  profile   CreatorProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name      String
+  createdAt DateTime       @default(now())
+
+  @@unique([profileId, name])
+}
+
+model CreatorService {
+  id          String         @id @default(cuid())
+  profileId   String
+  profile     CreatorProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  baseRateInr Int?
+  unit        String?        @default("day")
+  createdAt   DateTime       @default(now())
+}
+
+model PortfolioTemplate {
+  id          String                @id @default(cuid())
+  type        PortfolioTemplateType @unique
+  name        String
+  description String
+  isPremium   Boolean               @default(false)
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  slug        String
+  category    String
+  description String?
+  coverUrl    String?
+  tags        String[]
+  status      ProjectStatus @default(DRAFT)
+  isPublic    Boolean       @default(true)
+  featured    Boolean       @default(false)
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  media ProjectMedia[]
+
+  @@unique([userId, slug])
+}
+
+model ProjectMedia {
+  id        String     @id @default(cuid())
+  projectId String
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assetId   String
+  asset     MediaAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  caption   String?
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+}
+
+model MediaAsset {
+  id              String          @id @default(cuid())
+  ownerId         String
+  owner           User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  storageProvider StorageProvider
+  objectKey       String
+  fileName        String
+  mimeType        String
+  sizeBytes       BigInt          @default(0)
+  folderPath      String          @default("/")
+  thumbnailUrl    String?
+  visibility      AssetVisibility @default(PRIVATE)
+  status          AssetStatus     @default(ACTIVE)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  projectLinks ProjectMedia[]
+
+  @@index([ownerId, folderPath])
+}
+
+model StorageConnection {
+  id              String          @id @default(cuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider        StorageProvider
+  accountEmail    String?
+  encryptedTokens String?
+  status          String          @default("CONNECTED")
+  expiresAt       DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@unique([userId, provider])
+}
+
+model StorageUsage {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  usedBytes  BigInt   @default(0)
+  quotaBytes BigInt   @default(5368709120) // 5 GB default
+  updatedAt  DateTime @updatedAt
+}
+
+model SubscriptionPlan {
+  id              String         @id @default(cuid())
+  code            String         @unique // FREE, CREATOR, PROFESSIONAL, STORAGE_100GB, etc.
+  name            String
+  priceInr        Int
+  interval        String         @default("month")
+  isStorageAddon  Boolean        @default(false)
+  storageQuotaGb  Int            @default(0)
+  features        String[]
+  subscriptions   Subscription[]
+}
+
+model Subscription {
+  id                     String             @id @default(cuid())
+  userId                 String
+  user                   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId                 String
+  plan                   SubscriptionPlan   @relation(fields: [planId], references: [id])
+  razorpaySubscriptionId String?            @unique
+  status                 SubscriptionStatus @default(ACTIVE)
+  currentPeriodStart     DateTime           @default(now())
+  currentPeriodEnd       DateTime
+  cancelAtPeriodEnd      Boolean            @default(false)
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+}
+
+model Payment {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  razorpayOrderId   String?
+  razorpayPaymentId String?  @unique
+  amountInr         Int
+  currency          String   @default("INR")
+  status            String
+  description       String?
+  createdAt         DateTime @default(now())
+}
+
+model PricingCalculation {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title              String
+  serviceType        String
+  projectType        String?
+  workHours          Float
+  hourlyRate         Float
+  postHours          Float    @default(0)
+  equipmentCost      Float    @default(0)
+  travelCost         Float    @default(0)
+  teamCost           Float    @default(0)
+  otherCost          Float    @default(0)
+  profitMarginPct    Float    @default(25)
+  deliverablesCount  Int      @default(1)
+  revisionsAllowed   Int      @default(2)
+  estimatedDirectCost Float
+  suggestedQuote     Float
+  estimatedProfit    Float
+  createdAt          DateTime @default(now())
+}
+
+model Quotation {
+  id              String          @id @default(cuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quoteNumber     String          @unique
+  shareToken      String          @unique @default(cuid())
+  clientName      String
+  clientEmail     String?
+  projectTitle    String
+  projectDesc     String?
+  subtotal        Float
+  discountAmount  Float           @default(0)
+  taxPct          Float           @default(18)
+  totalAmount     Float
+  paymentTerms    String?
+  deliveryTime    String?
+  revisionTerms   String?
+  expiresAt       DateTime?
+  status          String          @default("DRAFT")
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  items QuotationItem[]
+}
+
+model QuotationItem {
+  id          String    @id @default(cuid())
+  quotationId String
+  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  quantity    Float     @default(1)
+  unitPrice   Float
+  totalPrice  Float
+}
+
+model ProfileAnalytics {
+  id        String         @id @default(cuid())
+  profileId String
+  profile   CreatorProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  eventType String         // PROFILE_VIEW, PROJECT_VIEW, QR_SCAN
+  path      String
+  createdAt DateTime       @default(now())
+
+  @@index([profileId, createdAt])
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+}
+
+model AdminUser {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role        String   @default("SUPER_ADMIN")
+  permissions String[]
+  createdAt   DateTime @default(now())
+}
