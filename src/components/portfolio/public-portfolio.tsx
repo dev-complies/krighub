@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Star,
 } from "lucide-react";
 import { DemoCreator, DemoProject } from "@/lib/demo-data";
 import { Button } from "@/components/ui/button";
@@ -121,6 +122,13 @@ export function PublicPortfolio({
                   {creator.city}, {creator.country}
                 </span>
                 <span>{creator.yearsExperience} years experience</span>
+                {creator.rating && (
+                  <span className="inline-flex items-center gap-1 font-medium text-[#C66A43]">
+                    <Star className="h-3.5 w-3.5 fill-current" />
+                    {creator.rating.toFixed(1)}
+                    {creator.reviewCount ? ` (${creator.reviewCount})` : ""}
+                  </span>
+                )}
                 {creator.showEmail && (
                   <a
                     href={`mailto:${creator.contactEmail}`}

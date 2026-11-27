@@ -30,6 +30,8 @@ export interface DemoCreator {
   state: string;
   country: string;
   yearsExperience: number;
+  rating?: number;
+  reviewCount?: number;
   avatarUrl: string;
   bannerUrl: string;
   skills: string[];
@@ -59,6 +61,8 @@ export const DEMO_CREATOR: DemoCreator = {
   state: "Maharashtra",
   country: "India",
   yearsExperience: 7,
+  rating: 4.9,
+  reviewCount: 24,
   avatarUrl:
     "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
   bannerUrl:
