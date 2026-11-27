@@ -120,9 +120,7 @@ export default function QuotationsPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-[#C66A43]">
               Quotation #KLK-204
             </p>
-            <p className="text-xs text-[#747474]">
-              Date: {new Date().toLocaleDateString("en-IN")}
-            </p>
+            <p className="text-xs text-[#747474]">Date: 27/11/2026</p>
           </div>
         </div>
 
