@@ -1,11 +1,10 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-export const dynamic = "force-dynamic";
-
-export default async function AdminPage() {
+async function AdminContent() {
   const session = await getSession();
   if (!session || session.role !== "ADMIN") {
     redirect("/login");
@@ -57,5 +56,19 @@ export default async function AdminPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function AdminPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F8F7F4] p-8 text-xs text-[#747474]">
+          Loading admin console...
+        </div>
+      }
+    >
+      <AdminContent />
+    </Suspense>
   );
 }
