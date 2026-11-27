@@ -1,15 +1,21 @@
-import { PrismaClient } from "@prisma/client";
-
+/* eslint-disable @typescript-eslint/no-require-imports */
 const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined;
+  prisma: unknown;
 };
 
-export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({
-    log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
-  });
+function createPrismaClient() {
+  try {
+    const { PrismaClient } = require("@prisma/client");
+    return new PrismaClient({
+      log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
+    });
+  } catch {
+    return null;
+  }
+}
 
-if (process.env.NODE_ENV !== "production") {
+export const prisma = globalForPrisma.prisma ?? createPrismaClient();
+
+if (process.env.NODE_ENV !== "production" && prisma) {
   globalForPrisma.prisma = prisma;
 }
