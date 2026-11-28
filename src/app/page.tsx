@@ -72,7 +72,7 @@ export default function HomePage() {
                         Rahul Deshmukh
                       </p>
                       <p className="text-[11px] text-[#747474]">
-                        kalakaar.in/@rahulfilms · Mumbai
+                        krighub.in/@rahulfilms · Mumbai
                       </p>
                     </div>
                   </div>
@@ -160,7 +160,7 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-[#747474] sm:text-base">
                   Replace messy Google Drive links and Instagram grids with a
-                  dedicated <code className="rounded bg-[#F8F7F4] px-1.5 py-0.5 text-xs text-[#181818]">kalakaar.in/@username</code>{" "}
+                  dedicated <code className="rounded bg-[#F8F7F4] px-1.5 py-0.5 text-xs text-[#181818]">krighub.in/@username</code>{" "}
                   profile. Switch between three editorial templates — Editorial
                   Minimal, Cinematic Dark, and Modern Grid — without losing a
                   single project.
@@ -314,7 +314,7 @@ export default function HomePage() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#747474]">
                   Use narrowly scoped Google OAuth &amp; Google Picker to link
-                  selected photos and videos directly into your Kalakaar
+                  selected photos and videos directly into your Krighub
                   projects without duplicating files.
                 </p>
               </div>
@@ -324,7 +324,7 @@ export default function HomePage() {
                   <Cloud className="h-5 w-5 text-[#C66A43]" />
                 </div>
                 <h3 className="mt-4 text-xl font-semibold text-[#181818]">
-                  Kalakaar Cloud (Backblaze B2)
+                  Krighub Cloud (Backblaze B2)
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#747474]">
                   Upload RAW photos and 4K video masters to private, encrypted
@@ -357,7 +357,7 @@ export default function HomePage() {
                 {
                   step: "02",
                   title: "Organize projects & files",
-                  desc: "Group media from Google Drive or Kalakaar Cloud into clean client-ready projects.",
+                  desc: "Group media from Google Drive or Krighub Cloud into clean client-ready projects.",
                   icon: FolderKanban,
                 },
                 {
@@ -482,7 +482,7 @@ export default function HomePage() {
                 Start free. Upgrade as you grow.
               </h2>
               <p className="mt-3 text-sm text-[#747474]">
-                Platform plans and optional Kalakaar Cloud storage add-ons are
+                Platform plans and optional Krighub Cloud storage add-ons are
                 billed separately.
               </p>
             </div>
@@ -539,7 +539,7 @@ export default function HomePage() {
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                   <h4 className="text-sm font-semibold text-[#181818]">
-                    Optional Kalakaar Cloud Storage Add-ons
+                    Optional Krighub Cloud Storage Add-ons
                   </h4>
                   <p className="text-xs text-[#747474]">
                     Backed by Backblaze B2. Attachable to any plan.
@@ -573,7 +573,7 @@ export default function HomePage() {
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-[#747474] sm:text-base">
               Join photographers, filmmakers, editors, and studios building
-              their creative identity on Kalakaar.
+              their creative identity on Krighub.
             </p>
             <div className="mt-7">
               <Link href="/signup">

@@ -13,7 +13,7 @@ export function MarketingFooter() {
               <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#181818] text-[10px] font-bold text-[#F8F7F4]">
                 K
               </span>
-              KALAKAAR
+              KRIGHUB
             </Link>
             <p className="mt-3 text-xs leading-relaxed text-[#747474]">
               Your Art. Your Identity. Your Space.
@@ -104,7 +104,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#E8E6E1] pt-6 text-xs text-[#747474] sm:flex-row">
-          <p>© 2026 Kalakaar. Crafted in India.</p>
+          <p>© 2026 Krighub. Crafted in India.</p>
           <p>Private portfolios, secure storage, and creator tools.</p>
         </div>
       </div>

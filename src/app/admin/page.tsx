@@ -17,7 +17,7 @@ async function AdminContent() {
           <div>
             <Badge variant="dark">Admin Console</Badge>
             <h1 className="mt-2 font-heading text-2xl font-semibold text-[#181818]">
-              Kalakaar Platform Overview
+              Krighub Platform Overview
             </h1>
           </div>
           <span className="text-xs text-[#747474]">

@@ -30,7 +30,7 @@ export default function BillingPage() {
           Subscription &amp; Billing
         </h1>
         <p className="mt-1 text-xs text-[#747474]">
-          Platform subscriptions and Kalakaar Cloud storage add-ons are managed
+          Platform subscriptions and Krighub Cloud storage add-ons are managed
           separately via Razorpay.
         </p>
       </div>

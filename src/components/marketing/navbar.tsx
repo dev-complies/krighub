@@ -41,7 +41,7 @@ export function MarketingNavbar() {
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#181818] text-xs font-bold text-[#F8F7F4]">
             K
           </span>
-          KALAKAAR
+          KRIGHUB
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">

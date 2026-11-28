@@ -29,7 +29,7 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent className="space-y-4 text-xs text-[#747474]">
           <p>
-            Your Kalakaar session is protected with HTTP-only signed cookies.
+            Your Krighub session is protected with HTTP-only signed cookies.
             Google Login and Google Drive permissions are managed separately.
           </p>
           <Button

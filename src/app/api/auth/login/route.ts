@@ -19,14 +19,14 @@ export async function POST(req: Request) {
     }
 
     const { email } = parsed.data;
-    const isAdmin = email.toLowerCase() === "admin@kalakaar.in";
+    const isAdmin = email.toLowerCase() === "admin@krighub.in";
 
     await setSessionCookie({
       userId: isAdmin ? "admin-1" : "user-rahul",
       email,
       role: isAdmin ? "ADMIN" : "CREATOR",
       username: isAdmin ? "admin" : "rahulfilms",
-      displayName: isAdmin ? "Kalakaar Admin" : "Rahul Deshmukh",
+      displayName: isAdmin ? "Krighub Admin" : "Rahul Deshmukh",
     });
 
     return NextResponse.json({

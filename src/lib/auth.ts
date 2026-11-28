@@ -3,10 +3,10 @@ import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 
 const SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "kalakaar-dev-secret-key-change-in-production-32"
+  process.env.AUTH_SECRET || "krighub-dev-secret-key-change-in-production-32"
 );
 
-const COOKIE_NAME = "kalakaar_session";
+const COOKIE_NAME = "krighub_session";
 
 export interface SessionPayload {
   userId: string;

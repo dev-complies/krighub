@@ -1,8 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
-import { Plus, Copy, Globe, Lock, Archive, Eye } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Plus, Copy, Globe, Lock, Archive, Eye, Images, Upload } from "lucide-react";
 import { DEMO_CREATOR, DemoProject } from "@/lib/demo-data";
+import { loadProjects, saveProjects } from "@/lib/local-portfolio";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +15,7 @@ import { useToast } from "@/components/ui/toast";
 import { slugify } from "@/lib/utils";
 
 export default function ProjectsPage() {
+  const router = useRouter();
   const { toast } = useToast();
   const [projects, setProjects] = useState<DemoProject[]>(DEMO_CREATOR.projects);
   const [filter, setFilter] = useState<"ALL" | "PUBLISHED" | "DRAFT" | "ARCHIVED">("ALL");
@@ -20,6 +24,18 @@ export default function ProjectsPage() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Photography");
   const [description, setDescription] = useState("");
+
+  useEffect(() => {
+    setProjects(loadProjects());
+  }, []);
+
+  function updateAndSave(updater: (prev: DemoProject[]) => DemoProject[]) {
+    setProjects((prev) => {
+      const next = updater(prev);
+      saveProjects(next);
+      return next;
+    });
+  }
 
   const filtered = projects.filter((p) =>
     filter === "ALL" ? true : p.status === filter
@@ -37,22 +53,23 @@ export default function ProjectsPage() {
       coverUrl:
         "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80",
       tags: [category],
-      status: "DRAFT",
+      status: "PUBLISHED",
       isPublic: true,
       featured: false,
       views: 0,
       updatedAt: new Date().toISOString().slice(0, 10),
       media: [],
     };
-    setProjects([newProj, ...projects]);
+    updateAndSave((prev) => [newProj, ...prev]);
     setTitle("");
     setDescription("");
     setModalOpen(false);
-    toast("Project created as draft", "success");
+    toast("Project created! Opening project workspace...", "success");
+    router.push(`/dashboard/projects/${newProj.id}`);
   }
 
   function toggleStatus(id: string) {
-    setProjects((prev) =>
+    updateAndSave((prev) =>
       prev.map((p) =>
         p.id === id
           ? { ...p, status: p.status === "PUBLISHED" ? "DRAFT" : "PUBLISHED" }
@@ -63,14 +80,14 @@ export default function ProjectsPage() {
   }
 
   function toggleVisibility(id: string) {
-    setProjects((prev) =>
+    updateAndSave((prev) =>
       prev.map((p) => (p.id === id ? { ...p, isPublic: !p.isPublic } : p))
     );
     toast("Visibility updated", "info");
   }
 
   function archiveProject(id: string) {
-    setProjects((prev) =>
+    updateAndSave((prev) =>
       prev.map((p) => (p.id === id ? { ...p, status: "ARCHIVED" } : p))
     );
     toast("Project archived", "info");
@@ -84,7 +101,8 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="mt-1 text-xs text-[#747474]">
-            Organize your portfolio projects, media order, and client visibility.
+            Upload photos &amp; videos into projects. Published projects appear
+            on your public portfolio.
           </p>
         </div>
         <Button size="sm" onClick={() => setModalOpen(true)}>
@@ -114,11 +132,14 @@ export default function ProjectsPage() {
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((project) => (
           <Card key={project.id} className="overflow-hidden flex flex-col">
-            <div className="aspect-[16/10] bg-[#EFECE6] relative">
+            <Link
+              href={`/dashboard/projects/${project.id}`}
+              className="aspect-[16/10] bg-[#EFECE6] relative cursor-pointer group block"
+            >
               <img
                 src={project.coverUrl}
                 alt={project.title}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
               />
               <div className="absolute top-3 left-3 flex gap-1.5">
                 <Badge
@@ -133,7 +154,11 @@ export default function ProjectsPage() {
                   {project.status}
                 </Badge>
               </div>
-            </div>
+              <div className="absolute bottom-3 right-3 rounded-full bg-[#181818]/80 px-2.5 py-1 text-[11px] font-medium text-white flex items-center gap-1">
+                <Images className="h-3 w-3" />
+                {project.media.length} files
+              </div>
+            </Link>
             <div className="flex flex-1 flex-col justify-between p-4">
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-wider text-[#C66A43]">
@@ -151,6 +176,12 @@ export default function ProjectsPage() {
                   <Eye className="h-3.5 w-3.5" /> {project.views}
                 </span>
                 <div className="flex items-center gap-1">
+                  <Link href={`/dashboard/projects/${project.id}`}>
+                    <Button size="sm" variant="outline">
+                      <Upload className="h-3 w-3" />
+                      Media
+                    </Button>
+                  </Link>
                   <button
                     onClick={() => toggleVisibility(project.id)}
                     className="rounded p-1.5 text-[#747474] hover:bg-[#F8F7F4] hover:text-[#181818] cursor-pointer"
@@ -195,11 +226,12 @@ export default function ProjectsPage() {
         ))}
       </div>
 
+      {/* Create Project Modal */}
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         title="Create New Project"
-        description="Add a new project to your Kalakaar portfolio."
+        description="Add a new project to your Krighub portfolio."
       >
         <form onSubmit={createProject} className="space-y-4">
           <Input

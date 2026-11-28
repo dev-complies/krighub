@@ -84,7 +84,7 @@ export default function StoragePage() {
     toast(
       data.mode === "demo"
         ? `Uploaded ${file.name} (Demo B2 mode)`
-        : `Uploaded ${file.name} to Kalakaar Cloud`,
+        : `Uploaded ${file.name} to Krighub Cloud`,
       "success"
     );
   }
@@ -97,7 +97,7 @@ export default function StoragePage() {
             My Storage
           </h1>
           <p className="mt-1 text-xs text-[#747474]">
-            Manage your Kalakaar Cloud (Backblaze B2) files and Google Drive
+            Manage your Krighub Cloud (Backblaze B2) files and Google Drive
             selections.
           </p>
         </div>
@@ -137,7 +137,7 @@ export default function StoragePage() {
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[#181818] flex items-center gap-1.5">
                 <Cloud className="h-4 w-4 text-[#C66A43]" />
-                Kalakaar Cloud Quota
+                Krighub Cloud Quota
               </span>
               <span className="text-[#747474]">
                 {formatBytes(totalUsed)} of {formatBytes(quotaBytes)} ({pct}%)

@@ -46,7 +46,7 @@ export default function ProfileSettingsPage() {
               />
               <Input
                 label="Username"
-                hint={`kalakaar.in/@${username}`}
+                hint={`krighub.in/@${username}`}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
               />

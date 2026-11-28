@@ -44,7 +44,7 @@ export default function OnboardingPage() {
   }
 
   function finishOnboarding() {
-    toast("Your Kalakaar workspace is ready!", "success");
+    toast("Your Krighub workspace is ready!", "success");
     router.push("/dashboard");
   }
 
@@ -53,7 +53,7 @@ export default function OnboardingPage() {
       <div className="mx-auto max-w-2xl">
         <div className="mb-8 flex items-center justify-between">
           <span className="font-heading text-base font-bold tracking-tight text-[#181818]">
-            KALAKAAR
+            KRIGHUB
           </span>
           <span className="text-xs font-medium text-[#747474]">
             Step {step} of 5
@@ -113,7 +113,7 @@ export default function OnboardingPage() {
                 />
                 <Input
                   label="Username"
-                  hint={`kalakaar.in/@${username || "username"}`}
+                  hint={`krighub.in/@${username || "username"}`}
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                 />
@@ -166,7 +166,7 @@ export default function OnboardingPage() {
                 Choose your storage
               </h1>
               <p className="text-xs text-[#747474]">
-                Connect Google Drive or use Kalakaar Cloud backed by Backblaze B2.
+                Connect Google Drive or use Krighub Cloud backed by Backblaze B2.
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <button
@@ -194,7 +194,7 @@ export default function OnboardingPage() {
                   }`}
                 >
                   <Cloud className="h-5 w-5 text-[#C66A43]" />
-                  <p className="mt-2 text-sm font-semibold">Kalakaar Cloud</p>
+                  <p className="mt-2 text-sm font-semibold">Krighub Cloud</p>
                   <p className="mt-1 text-xs text-[#747474]">
                     Private B2 object storage for RAW &amp; 4K files.
                   </p>

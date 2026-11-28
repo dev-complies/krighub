@@ -110,7 +110,7 @@ export default function QuotationsPage() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#E8E6E1] pb-6 sm:flex-row">
           <div>
             <p className="font-heading text-lg font-bold tracking-tight">
-              KALAKAAR
+              KRIGHUB
             </p>
             <p className="text-xs text-[#747474]">
               Rahul Deshmukh · studio@rahulfilms.in

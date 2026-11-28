@@ -39,7 +39,7 @@ export default function PortfolioSettingsPage() {
   const profileUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/@rahulfilms`
-      : "https://kalakaar.in/@rahulfilms";
+      : "https://krighub.in/@rahulfilms";
 
   useEffect(() => {
     QRCode.toDataURL(profileUrl, { width: 240, margin: 2 }).then(setQrDataUrl);
@@ -55,7 +55,7 @@ export default function PortfolioSettingsPage() {
     if (!qrDataUrl) return;
     const a = document.createElement("a");
     a.href = qrDataUrl;
-    a.download = "kalakaar-rahulfilms-qr.png";
+    a.download = "krighub-rahulfilms-qr.png";
     a.click();
   }
 
@@ -65,7 +65,7 @@ export default function PortfolioSettingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "kalakaar-rahulfilms-qr.svg";
+    a.download = "krighub-rahulfilms-qr.svg";
     a.click();
     URL.revokeObjectURL(url);
   }

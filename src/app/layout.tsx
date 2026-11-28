@@ -16,7 +16,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Kalakaar — Your Art. Your Identity. Your Space.",
+  title: "Krighub — Your Art. Your Identity. Your Space.",
   description:
     "All-in-one professional portfolio, project management, cloud storage, and quotation platform for India's creative professionals.",
 };

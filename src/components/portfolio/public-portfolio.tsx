@@ -13,6 +13,7 @@ import {
   Star,
 } from "lucide-react";
 import { DemoCreator, DemoProject } from "@/lib/demo-data";
+import { loadProjects } from "@/lib/local-portfolio";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/toast";
@@ -31,8 +32,13 @@ export function PublicPortfolio({
   const isDark = template === "CINEMATIC_DARK";
   const isModernGrid = template === "MODERN_GRID";
 
+  const [projects, setProjects] = useState<DemoProject[]>(creator.projects);
   const [activeProject, setActiveProject] = useState<DemoProject | null>(null);
   const [mediaIndex, setMediaIndex] = useState(0);
+
+  useEffect(() => {
+    setProjects(loadProjects());
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -77,7 +83,7 @@ export function PublicPortfolio({
             href="/"
             className="font-heading text-sm font-bold tracking-tight"
           >
-            KALAKAAR
+            KRIGHUB
           </Link>
           <div className="flex items-center gap-2">
             <Button
@@ -206,7 +212,7 @@ export function PublicPortfolio({
               : "grid-cols-1"
           }`}
         >
-          {creator.projects
+          {projects
             .filter((p) => p.isPublic && p.status === "PUBLISHED")
             .map((project, idx) => (
               <div

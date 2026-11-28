@@ -53,7 +53,7 @@ export function DashboardSidebar() {
             <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#181818] text-[10px] font-bold text-[#F8F7F4]">
               K
             </span>
-            KALAKAAR
+            KRIGHUB
           </Link>
           <button
             onClick={() => setMobileOpen(false)}
@@ -118,7 +118,7 @@ export function DashboardSidebar() {
           href="/dashboard"
           className="font-heading text-sm font-bold tracking-tight text-[#181818]"
         >
-          KALAKAAR
+          KRIGHUB
         </Link>
         <button
           onClick={() => setMobileOpen(true)}
